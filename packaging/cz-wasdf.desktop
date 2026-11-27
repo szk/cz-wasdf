@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=WASDF
+Comment=Thumb-driven wasd/hjkl file manager
+Exec=/usr/share/APPLaunch/bin/cz-wasdf
+Icon=share/images/cz-wasdf.png
+Terminal=false

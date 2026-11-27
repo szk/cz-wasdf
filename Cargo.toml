@@ -1,0 +1,80 @@
+[package]
+name = "cz-wasdf"
+version = "0.2.1"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+authors = ["szk <s@vram.org>"]
+repository = "https://github.com/szk/cz-wasdf"
+description = "wasdf file manager on the CardputerZero: framebuffer ratatui backend with PCF bitmap fonts and evdev input"
+
+# The store package. Paths follow the APPLaunch layout (usr/share/APPLaunch/…);
+# app-builder.json must agree (packaging/validate.py checks both). The license
+# documents are built by packaging/third_party.py into target/doc/ first.
+[package.metadata.deb]
+name = "cz-wasdf"
+revision = "1"
+maintainer = "szk <s@vram.org>"
+copyright = "2026, szk <s@vram.org>"
+license-file = ["LICENSE", "0"]
+section = "utils"
+priority = "optional"
+extended-description = "wasd/hjkl keyboard-only file manager drawn directly on the CardputerZero LCD framebuffer."
+# Explicit: cargo-zigbuild links against glibc 2.36 (build.sh), and $auto needs
+# dpkg-shlibdeps, which a macOS host does not have.
+depends = "libc6 (>= 2.36)"
+assets = [
+  ["target/release/cz-wasdf", "usr/share/APPLaunch/bin/cz-wasdf", "755"],
+  ["assets/fonts/font.pcf", "usr/share/APPLaunch/share/font/cz-wasdf.pcf", "644"],
+  ["packaging/icon.png", "usr/share/APPLaunch/share/images/cz-wasdf.png", "644"],
+  ["packaging/cz-wasdf.desktop", "usr/share/APPLaunch/applications/cz-wasdf.desktop", "644"],
+  ["NOTICE", "usr/share/doc/cz-wasdf/NOTICE", "644"],
+  ["target/doc/THIRD-PARTY-LICENSES.txt", "usr/share/doc/cz-wasdf/THIRD-PARTY-LICENSES.txt", "644"],
+]
+
+# Standalone: the submodule carries its own workspace, which this is not part of.
+[workspace]
+exclude = ["wasdf"]
+
+[lib]
+name = "cz_wasdf"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cz-wasdf"
+path = "src/main.rs"
+
+[[example]]
+name = "fbdemo"
+path = "examples/fbdemo.rs"
+
+[dependencies]
+# --- CardputerZero backend
+framebuffer = "0.3"
+evdev = "0.12"
+libc = "0.2"
+unicode-width = "0.2"
+
+# --- wasdf (mirror of wasdf/crates/wasdf/Cargo.toml minus crossterm; keep in
+# step when the submodule moves)
+wasdf-sdk = { path = "wasdf/crates/wasdf-sdk" }
+ratatui = { version = "0.30", default-features = false, features = ["std", "all-widgets", "layout-cache", "macros", "underline-color"] }
+fuzzy-matcher = "0.3"
+tui-input = { version = "0.15", default-features = false }
+steel-core = "0.8"
+libloading = "0.8"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif"] }
+chafa-syms-rs = "0.1"
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+tui-markdown = { version = "0.3.9", default-features = false }
+pulldown-cmark = { version = "0.13.4", default-features = false }
+portable-pty = "0.9"
+vt100 = "0.16"
+tui-term = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+# no panic = "abort": wasdf isolates extension panics with catch_unwind

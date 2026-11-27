@@ -1,0 +1,48 @@
+{
+    "app_name": "WASDF",
+    "package_name": "cz-wasdf",
+    "bin_name": "cz-wasdf",
+    "version": "0.2.1",
+    "description": "A fast, thumb-driven file manager with WASD and HJKL controls",
+
+    "store": {
+        "summary": "A thumb-driven file manager: navigate with wasd and preview with hjkl",
+        "description": "A file manager designed for the Cardputer Zero’s compact keyboard, with wasd and hjkl controls.\n\nUse wasd to navigate the file list on the left and hjkl to control the function panel on the right. With wasd under your left thumb and hjkl under your right, you can manage and preview files without changing your grip on the Cardputer Zero.\\nFiler ops: Copy, move, rename, and create files, or use the command builder.\nSearch: Quickly find files with incremental search and filtering.\nPreviews: View documents with syntax highlighting and images(Kitty graphics).\nTerminal: Shell access with basic terminal multiplexing.\nMore: Bookmarks, CJK support, display themes, and a settings menu.",
+        "locales": {
+            "ja": {
+                "summary": "キーボードだけで使うファイラー: wasd で移動、hjkl でプレビュー",
+                "description": "Cardputer Zeroの小さなキーボードに最適な、wasd/hjkl操作のファイルマネージャーです。\n\nwasdで左側のファイル一覧を、hjklで右側の機能パネルを操作できます。基本操作は左手の親指(wasd)と右手の親指(hjkl)で行えるため、両手でCardputer Zero本体を持った状態で効率的にファイル操作やデータ確認が可能です。\n\nファイル操作: コピー・移動・リネーム・作成・コマンドビルダー\n検索: 高速なインクリメンタル検索と絞り込み\nプレビュー: 文書(シンタックスハイライト有り)、画像（Kitty graphics）、\n端末: シェルアクセス、簡易マルチプレクサ\nその他: ブックマーク、CJK対応、画面テーマ、設定メニュー"
+            },
+            "zh-TW": {
+                "summary": "只用鍵盤就能操作的檔案管理工具：wasd 移動，hjkl 預覽",
+                "description": "專為 Cardputer Zero 的小巧鍵盤設計，使用 wasd/hjkl 操作的檔案管理工具。\n\n用 wasd 瀏覽左側的檔案清單，用 hjkl 操作右側的功能面板。左手拇指負責 wasd，右手拇指負責 hjkl，雙手握著 Cardputer Zero 就能輕鬆管理檔案、查看內容。\n\n檔案操作：複製、移動、重新命名、建立檔案，以及指令產生器\n搜尋：快速即時搜尋與篩選\n預覽：文件（支援語法突顯）與圖片（透過 Kitty 圖形協定）\n終端機：Shell 存取與簡易終端機多工\n其他：書籤、支援中日韓文字（CJK）、介面主題與設定選單"
+            },
+            "zh-CN": {
+                "summary": "仅用键盘即可操作的文件管理器：wasd 移动，hjkl 预览",
+                "description": "专为 Cardputer Zero 的小巧键盘设计，使用 wasd/hjkl 操作的文件管理器。\n\n用 wasd 浏览左侧的文件列表，用 hjkl 操作右侧的功能面板。左手拇指负责 wasd，右手拇指负责 hjkl，双手握着 Cardputer Zero 就能轻松管理文件、查看内容。\n\n文件操作：复制、移动、重命名、新建文件，以及命令构建工具\n搜索：快速增量搜索与筛选\n预览：文档（支持语法高亮）和图片（通过 Kitty 图形协议）\n终端：Shell 访问与简易终端复用\n其他：书签、支持中日韩文字（CJK）、界面主题和设置菜单"
+            }
+        },
+        "categories": ["Creative & Office", "System Tools"],
+        "screenshots": [
+            "screenshot/wasdf-default.png",
+            "screenshot/wasdf-themed.png",
+            "screenshot/wasdf-filter.png",
+            "screenshot/wasdf-picture.png",
+            "screenshot/wasdf-shell.png"
+        ],
+        "icon": "assets/images/cz-wasdf.png",
+        "license": "Apache-2.0",
+        "source_repo": "https://github.com/szk/cz-wasdf",
+        "author": { "github": "szk", "display_name": "szk" },
+        "share_code": "WASD",
+        "permissions": {
+            "camera": false,
+            "microphone": false,
+            "imu": false,
+            "network": false,
+            "additional_hardware": false,
+            "background_service": false,
+            "external_display": false
+        }
+    }
+}

@@ -1,0 +1,4 @@
+[submodule "wasdf"]
+	path = wasdf
+	url = https://github.com/szk/wasdf.git
+	branch = main
